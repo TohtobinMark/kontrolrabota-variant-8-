@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>История</title>
+</head>
+<body>
+<h1>История перемещений</h1>
+{% for history in histories %}
+<table>
+    <tr>{{ history.from_warehouse.name }} </tr>
+    <tr>{{ history.to_warehouse.name }} </tr>
+    <tr>{{ history.product.name }} </tr>
+    <tr>{{ history.date_of_move }}</tr>
+</table>
+{% endfor %}
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Главная</title>
+</head>
+<body>
+<h1>Главная</h1>
+<div><a href="{% url 'history' %}">История перемещений</a>
+    </div>
+{% for product in products %}
+<table>
+
+    <tr>{{ product.name }} <a href="update/{{ product.id }}">Изменить</a> <a href="delete/{{ product.id }}">Удалить</a></tr>
+    <tr>{{ product.quantity }} </tr>
+    <tr>{{ product.price }} </tr>
+    <tr>{{ product.place.name }}</tr>
+
+</table>
+{% endfor %}
+
+<a href="{% url 'create' %}">Создать</a>
+</body>
+</html>
